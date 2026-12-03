@@ -184,6 +184,20 @@ class KotlinActivity : AppCompatActivity(), CaulyAdViewListener, CaulyInterstiti
         Log.d("CaulyExample", "interstitial AD onTimeout.")
     }
 
+    // 3.5.49 이상. 필요한 경우에만 구현한다.
+    override fun onShowInterstitialAd(ad: CaulyInterstitialAd) {
+        // show() 호출 후 전면 광고 표시를 시작한 경우 호출됨.
+        Log.d("CaulyExample", "interstitial AD onShowInterstitialAd.")
+    }
+
+    override fun onFailedToShowInterstitialAd(ad: CaulyInterstitialAd, errorCode: Int, errorMsg: String) {
+        // show()를 호출했지만 전면 광고를 표시하지 못한 경우 호출됨. 이때는 onClosedInterstitialAd가 호출되지 않을 수 있음.
+        // 200: 표시할 유효한 광고가 없음(받기 전, 만료, 이미 표시함). 만료된 경우 onTimeout도 함께 호출됨.
+        // 202: 광고를 표시할 Activity가 종료되었거나 광고가 정리됨.
+        // -100: SDK 내부 오류.
+        Log.d("CaulyExample", "failed to show interstitial AD. $errorCode $errorMsg")
+    }
+
     companion object {
         // 광고 요청을 위한 App Code
         private const val APP_CODE = "CAULY"
