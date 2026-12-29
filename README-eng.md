@@ -1,6 +1,8 @@
 Cauly Android SDK Installation Guide
 ==============================
 
+> **Note:** This guide is for SDK 3.5.33 or lower. For 3.5.34 or later, see [https://cauly.gitbook.io/cauly](https://cauly.gitbook.io/cauly) (Korean).
+
 - Table Of Contents
 	1. Cauly SDK
 		- Release note
